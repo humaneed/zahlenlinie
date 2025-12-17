@@ -21,7 +21,7 @@
       --shadow-subtle: 0 1px 3px rgba(45,42,38,.06);
 
       --bg-canvas:#F5F0E8; --bg-card:#FFFFFF; --bg-muted:#EDE8DC;
-      --ink-primary:#2D2A26; --ink-secondary:#6B665C; --ink-light:#9C9588;
+      --ink-primary:#2D2A26; --ink-secondary:#6B665C;
 
       --accent:#4A7C91; --accent-light:rgba(74,124,145,.12); --accent-dark:#3A6275;
 
@@ -99,7 +99,6 @@
       font-weight:900;
       letter-spacing:-0.02em;
       line-height:1.1;
-      display:flex; align-items:center; gap:var(--s-1);
       white-space:nowrap;
     }
     .brand-subtitle{
@@ -121,12 +120,7 @@
       align-items:center;
       gap:6px;
       user-select:none;
-      cursor:pointer;
-      transition:transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out);
     }
-    .pill:hover{ box-shadow:var(--shadow-soft); transform:translateY(-1px); }
-    .pill:active{ transform:scale(0.98); box-shadow:none; }
-    .pill .icon{ font-size:16px; }
     .pill .val{ font-weight:900; font-size:var(--text-sm); font-variant-numeric:tabular-nums; }
 
     .viewport{
@@ -184,12 +178,7 @@
       border-color:var(--accent-dark);
     }
 
-    .icon-row{
-      display:flex;
-      gap:var(--s-1);
-      margin-top:var(--s-2);
-      justify-content:flex-end;
-    }
+    .icon-row{ display:flex; gap:var(--s-1); margin-top:var(--s-2); justify-content:flex-end; }
     .icon-btn{
       width:48px; height:48px;
       border-radius:var(--radius-sm);
@@ -239,16 +228,14 @@
       white-space:nowrap;
     }
 
-    /* ===== Zahlenlinie ===== */
     .nl-wrap{
       margin-top:var(--s-2);
       background:var(--bg-card);
       border:2px solid var(--ink-primary);
       border-radius:var(--radius-md);
       padding:var(--s-3);
-      position:relative;
       overflow:hidden;
-      touch-action: none;
+      touch-action:none;
     }
     .nl-hint{
       margin-top:var(--s-2);
@@ -260,13 +247,7 @@
       font-weight:900;
       font-size:var(--text-sm);
     }
-
-    .nl-svg{
-      width:100%;
-      height:auto;
-      display:block;
-      user-select:none;
-    }
+    .nl-svg{ width:100%; height:auto; display:block; user-select:none; }
 
     .answers{
       display:grid;
@@ -309,13 +290,7 @@
     .feedback.success{ background:var(--color-success-bg); border-color:var(--color-success); color:#2D5A3A; }
     .feedback.error{ background:var(--color-error-bg); border-color:var(--color-error); color:#6B3A32; }
 
-    .history-dots{
-      display:flex;
-      gap:6px;
-      margin-top:var(--s-2);
-      justify-content:center;
-      flex-wrap:wrap;
-    }
+    .history-dots{ display:flex; gap:6px; margin-top:var(--s-2); justify-content:center; flex-wrap:wrap; }
     .dot{
       width:28px; height:28px;
       border-radius:50%;
@@ -351,7 +326,6 @@
     .btn.primary{ background:var(--accent); color:white; border-color:var(--accent-dark); }
     .btn.primary:hover{ filter:brightness(1.05); }
     .btn:disabled{ opacity:.4; cursor:not-allowed; transform:none !important; box-shadow:none !important; }
-
     .actions{ display:flex; gap:var(--s-2); margin-top:var(--s-3); flex-wrap:wrap; }
     .actions .btn{ flex:1; }
 
@@ -367,8 +341,7 @@
     footer .btn{ flex:1; }
 
     .overlay{
-      position:absolute;
-      inset:0;
+      position:absolute; inset:0;
       background:rgba(0,0,0,.26);
       display:none;
       align-items:flex-end;
@@ -377,7 +350,6 @@
       z-index:100;
     }
     .overlay.open{ display:flex; }
-
     .sheet{
       width:100%;
       max-width:560px;
@@ -390,20 +362,8 @@
       padding:var(--s-3);
       animation:slideUp var(--motion-base) var(--ease-out);
     }
-    .sheet h2{
-      margin:0 0 var(--s-1);
-      font-size:var(--text-xl);
-      font-weight:900;
-      letter-spacing:-0.02em;
-      text-align:center;
-    }
-    .sheet > p{
-      margin:0 0 var(--s-3);
-      color:var(--ink-secondary);
-      font-weight:800;
-      font-size:var(--text-sm);
-      text-align:center;
-    }
+    .sheet h2{ margin:0 0 var(--s-1); font-size:var(--text-xl); font-weight:900; letter-spacing:-0.02em; text-align:center; }
+    .sheet > p{ margin:0 0 var(--s-3); color:var(--ink-secondary); font-weight:800; font-size:var(--text-sm); text-align:center; }
     .sheet-actions{ display:flex; gap:var(--s-2); margin-top:var(--s-3); }
     .sheet-actions .btn{ flex:1; }
 
@@ -414,22 +374,863 @@
       overflow:hidden;
     }
     .setting-row{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
+      display:flex; justify-content:space-between; align-items:center;
       padding:var(--s-2);
       min-height:56px;
       gap:var(--s-2);
     }
     .setting-row + .setting-row{ border-top:2px solid var(--ink-primary); }
-    .setting-label{
+    .setting-label{ font-weight:900; font-size:var(--text-sm); color:var(--ink-primary); }
+    .setting-sub{ margin-top:2px; font-weight:900; font-size:var(--text-xs); color:var(--ink-secondary); letter-spacing:0.04em; }
+
+    .toggle{
+      width:52px; height:32px;
+      background:var(--bg-canvas);
+      border:2px solid var(--ink-primary);
+      border-radius:16px;
+      position:relative;
+      cursor:pointer;
+      transition:background var(--motion-fast) var(--ease-out);
+      flex:0 0 auto;
+    }
+    .toggle::after{
+      content:'';
+      position:absolute;
+      width:24px; height:24px;
+      background:var(--bg-card);
+      border:2px solid var(--ink-primary);
+      border-radius:12px;
+      top:2px; left:2px;
+      transition:left var(--motion-fast) var(--ease-out);
+    }
+    .toggle.on{ background:var(--color-success); border-color:var(--color-success); }
+    .toggle.on::after{ left:22px; border-color:var(--color-success); }
+
+    .explain-block{
+      background:var(--bg-muted);
+      border:2px solid var(--ink-primary);
+      border-radius:var(--radius-md);
+      padding:var(--s-3);
+    }
+    .explain-title{
       font-weight:900;
       font-size:var(--text-sm);
-      color:var(--ink-primary);
+      color:var(--accent);
+      margin-bottom:var(--s-2);
+      display:flex; align-items:center; gap:var(--s-1);
     }
-    .setting-sub{
-      margin-top:2px;
+    .explain-step{
+      border:2px dashed rgba(45,42,38,.25);
+      border-radius:var(--radius-sm);
+      padding:12px;
+      background:rgba(255,255,255,.65);
       font-weight:900;
-      font-size:var(--text-xs);
       color:var(--ink-secondary);
-      letter
+      margin-top:var(--s-2);
+    }
+    .explain-result{
+      margin-top:var(--s-2);
+      background:var(--accent);
+      color:#fff;
+      padding:var(--s-2);
+      border-radius:var(--radius-md);
+      border:2px solid var(--accent-dark);
+      text-align:center;
+      font-weight:900;
+      font-size:var(--text-lg);
+    }
+
+    .debugbar{
+      position:fixed;
+      left:12px; top:12px;
+      z-index:9999;
+      background:#fff;
+      border:3px solid #000;
+      padding:8px 10px;
+      border-radius:12px;
+      font:900 12px/1.2 system-ui;
+      display:none;
+    }
+
+    @keyframes slideUp{ from{ opacity:0; transform:translateY(30px); } to{ opacity:1; transform:translateY(0); } }
+
+    @media (max-width:400px){
+      header{ padding:0 var(--s-2); }
+      .viewport{ padding:var(--s-2); }
+      footer{ padding:var(--s-2); }
+      .brand-title{ font-size:var(--text-lg); }
+      .grade-btn{ min-height:48px; font-size:var(--text-md); }
+      .answer-btn{ font-size:1.15rem; min-height:56px; }
+      .btn{ min-height:48px; font-size:var(--text-sm); }
+      .nl-wrap{ padding:var(--s-2); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="debugbar" id="debugbar">✅ HTML geladen</div>
+
+  <div class="app-frame">
+    <header>
+      <div class="brand">
+        <div class="brand-title"># Zahlenlinie</div>
+        <div class="brand-subtitle">Kidsneed · Mathe</div>
+      </div>
+      <div class="header-stats">
+        <div class="pill" id="stats-pill" role="button" tabindex="0" aria-label="Statistiken">
+          <span>✓</span><span class="val" id="score">0</span>/<span class="val" id="total">0</span>
+        </div>
+        <div class="pill" aria-label="Serie">
+          <span>🔥</span><span class="val" id="streak">0</span>
+        </div>
+        <div class="pill" id="coins-pill" role="button" tabindex="0" aria-label="Punkte">
+          <span>⭐</span><span class="val" id="coins">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="viewport">
+      <div class="card">
+        <section class="card-section">
+          <div class="section-label">Klassenstufe</div>
+          <div class="grade-grid" id="grades">
+            <button class="grade-btn selected" data-g="1" type="button">1</button>
+            <button class="grade-btn" data-g="2" type="button">2</button>
+            <button class="grade-btn" data-g="3" type="button">3</button>
+            <button class="grade-btn" data-g="4" type="button">4</button>
+          </div>
+          <div class="icon-row">
+            <button class="icon-btn" id="snd" aria-label="Ton">🔊</button>
+            <button class="icon-btn" id="settings-btn" aria-label="Einstellungen">⚙️</button>
+          </div>
+        </section>
+
+        <section class="card-section">
+          <div class="task-area">
+            <div class="task-top">
+              <div class="task-text" id="task">Tippe auf „Neue Aufgabe“.</div>
+              <div class="task-chip" id="task-chip">bereit</div>
+            </div>
+
+            <div class="nl-wrap" id="nl-wrap" aria-label="Zahlenlinie">
+              <svg class="nl-svg" id="nl-svg" viewBox="0 0 720 180" role="img" aria-label="Zahlenlinie"></svg>
+              <div class="nl-hint" id="nl-hint">Tipp: Nach rechts werden Zahlen größer. Nach links kleiner.</div>
+            </div>
+
+            <div id="confirm-row" class="actions" style="display:none;">
+              <button class="btn" id="help-btn" type="button">💡 Erklärung</button>
+              <button class="btn primary" id="confirm-btn" type="button">Prüfen</button>
+            </div>
+
+            <div class="answers" id="answers"></div>
+
+            <div class="feedback" id="feedback">
+              <span class="ficon">📝</span>
+              <span>Wähle eine Klasse und starte.</span>
+            </div>
+
+            <div class="history-dots" id="history-dots"></div>
+
+            <div class="actions">
+              <button class="btn" id="help-btn2" disabled type="button">💡 Erklärung</button>
+              <button class="btn primary" id="start-btn" type="button">Neue Aufgabe</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <a class="btn" href="../../" aria-label="Zurück zum Hub">← Hub</a>
+      <button class="btn" id="stats-btn" type="button">📊 Statistik</button>
+    </footer>
+
+    <!-- MODAL: Erklärung -->
+    <div class="overlay" id="modal-help">
+      <div class="sheet">
+        <h2>💡 Erklärung</h2>
+        <p>So liest du die Zahlenlinie sicher.</p>
+        <div id="help-content"></div>
+        <div class="sheet-actions">
+          <button class="btn primary" id="ok-help" type="button">Verstanden</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Einstellungen -->
+    <div class="overlay" id="modal-settings">
+      <div class="sheet">
+        <h2>⚙️ Einstellungen</h2>
+        <p>Schalte Hilfen und Bedienung an/aus.</p>
+
+        <div class="settings-group">
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Töne</div>
+              <div class="setting-sub">kleine Rückmeldung</div>
+            </div>
+            <div class="toggle on" id="toggle-sound" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Tastaturkürzel</div>
+              <div class="setting-sub">1–4, Enter, Esc</div>
+            </div>
+            <div class="toggle on" id="toggle-keyboard" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Hilfetext unter Linie</div>
+              <div class="setting-sub">„rechts größer / links kleiner“</div>
+            </div>
+            <div class="toggle on" id="toggle-hint" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Negative Zahlen (Kl. 3/4)</div>
+              <div class="setting-sub">optional, wenn ihr das schon hattet</div>
+            </div>
+            <div class="toggle" id="toggle-neg" role="switch" aria-checked="false" tabindex="0"></div>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="btn primary" id="ok-settings" type="button">Fertig</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Statistiken -->
+    <div class="overlay" id="modal-stats">
+      <div class="sheet">
+        <h2>📊 Deine Statistiken</h2>
+        <p>Richtig, Serie und letzte Aufgaben.</p>
+        <div id="stats-content"></div>
+        <div class="sheet-actions">
+          <button class="btn primary" id="ok-stats" type="button">Schließen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+
+  // Wenn du debug sehen willst: URL mit ?debug=1 öffnen
+  const DEBUG = new URLSearchParams(location.search).get('debug') === '1';
+  if (DEBUG) { $('debugbar').style.display = 'block'; }
+
+  // Screen-Error (damit niemals "leer" bleibt)
+  const crash = (title, err) => {
+    document.body.innerHTML =
+      '<pre style="white-space:pre-wrap;padding:16px;font:16px/1.4 system-ui;background:#fff;color:#111;">' +
+      '❌ ' + title + '\\n\\n' + (err && (err.stack || err.message) ? (err.stack || err.message) : String(err)) +
+      '</pre>';
+  };
+  window.addEventListener('error', (e) => crash('JS Error', e.error || e.message));
+  window.addEventListener('unhandledrejection', (e) => crash('Promise Error', e.reason));
+
+  const LS = {
+    coins: 'kidsneed_coins',
+    grade: 'kidsneed_grade',
+    nl: 'kidsneed_zahlenlinie_v1'
+  };
+
+  const clampGrade = (g) => {
+    const n = parseInt(g, 10);
+    return [1,2,3,4].includes(n) ? n : 1;
+  };
+
+  const getInt = (key, fallback = 0) => {
+    try {
+      const v = localStorage.getItem(key);
+      const n = v ? parseInt(v, 10) : fallback;
+      return Number.isFinite(n) ? n : fallback;
+    } catch { return fallback; }
+  };
+  const setStr = (key, val) => { try { localStorage.setItem(key, String(val)); } catch {} };
+
+  const state = {
+    grade: clampGrade(getInt(LS.grade, 1)),
+    score: 0, total: 0, streak: 0, maxStreak: 0,
+    history: [],
+    currentTask: null,
+    answered: false,
+    dragging: false,
+    settings: { sound: true, keyboard: true, hint: true, negatives: false }
+  };
+
+  const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const choice = (arr) => arr[rand(0, arr.length - 1)];
+  const shuffle = (arr) => arr.slice().sort(() => Math.random() - 0.5);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // Audio: lazy (keine Crashes auf iOS)
+  let audioCtx = null;
+  const getAudio = () => {
+    if (!state.settings.sound) return null;
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+    return audioCtx;
+  };
+  const playBeep = (freq, dur, type='sine') => {
+    const ctx = getAudio(); if (!ctx) return;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.28, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + dur);
+    o.start(ctx.currentTime);
+    o.stop(ctx.currentTime + dur);
+  };
+  const playCorrect = () => { playBeep(523, .12); setTimeout(() => playBeep(659, .15), 100); };
+  const playIncorrect = () => playBeep(294, .2, 'triangle');
+  const playClick = () => playBeep(880, .05);
+
+  const saveState = () => {
+    try {
+      localStorage.setItem(LS.nl, JSON.stringify({
+        score: state.score, total: state.total, streak: state.streak, maxStreak: state.maxStreak,
+        history: state.history.slice(-20),
+        settings: state.settings,
+        grade: state.grade
+      }));
+    } catch {}
+  };
+
+  const loadState = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(LS.nl));
+      if (!saved) return;
+
+      state.score = saved.score || 0;
+      state.total = saved.total || 0;
+      state.streak = saved.streak || 0;
+      state.maxStreak = saved.maxStreak || 0;
+      state.history = saved.history || [];
+      state.settings = { ...state.settings, ...(saved.settings || {}) };
+      state.grade = clampGrade(saved.grade || state.grade);
+
+      // sync with global grade
+      state.grade = clampGrade(getInt(LS.grade, state.grade));
+
+      document.querySelectorAll('.grade-btn').forEach(btn => {
+        btn.classList.toggle('selected', +btn.dataset.g === state.grade);
+      });
+
+      $('toggle-sound').classList.toggle('on', state.settings.sound);
+      $('toggle-keyboard').classList.toggle('on', state.settings.keyboard);
+      $('toggle-hint').classList.toggle('on', state.settings.hint);
+      $('toggle-neg').classList.toggle('on', state.settings.negatives);
+
+      $('snd').textContent = state.settings.sound ? '🔊' : '🔇';
+      $('nl-hint').style.display = state.settings.hint ? 'block' : 'none';
+    } catch {}
+  };
+
+  const updateHeaderCoins = () => { $('coins').textContent = getInt(LS.coins, 0); };
+  const addCoins = (n) => { setStr(LS.coins, getInt(LS.coins, 0) + n); updateHeaderCoins(); };
+
+  const updateStats = () => {
+    $('score').textContent = state.score;
+    $('total').textContent = state.total;
+    $('streak').textContent = state.streak;
+  };
+
+  const updateHistoryDots = () => {
+    $('history-dots').innerHTML = state.history.slice(-10).map(item =>
+      `<div class="dot ${item.correct ? 'correct' : 'incorrect'}">${item.correct ? '✓' : '✗'}</div>`
+    ).join('');
+  };
+
+  const showFeedback = (text, type = '') => {
+    const fb = $('feedback');
+    fb.className = 'feedback' + (type ? ' ' + type : '');
+    fb.innerHTML = `<span class="ficon">${type === 'success' ? '✅' : type === 'error' ? '❌' : '📝'}</span><span>${text}</span>`;
+  };
+
+  // ===== Zahlenlinien-Model =====
+  const getLineSpec = () => {
+    const g = state.grade;
+    const negOk = state.settings.negatives && (g >= 3);
+
+    if (g === 1) return { min: 0, max: 20, step: 1, major: 1, labelEvery: 2, snap: 1, showMinor: false };
+    if (g === 2) return { min: 0, max: 100, step: 1, major: 10, labelEvery: 10, snap: 1, showMinor: true };
+    if (g === 3) return negOk ? { min: -50, max: 150, step: 5, major: 10, labelEvery: 20, snap: 5, showMinor: true }
+                             : { min: 0, max: 200, step: 5, major: 10, labelEvery: 20, snap: 5, showMinor: true };
+    return negOk ? { min: -100, max: 300, step: 10, major: 50, labelEvery: 50, snap: 10, showMinor: true }
+                 : { min: 0, max: 300, step: 10, major: 50, labelEvery: 50, snap: 10, showMinor: true };
+  };
+
+  const valueToX = (v, spec) => {
+    const left = 64, right = 656;
+    const t = (v - spec.min) / (spec.max - spec.min);
+    return left + t * (right - left);
+  };
+
+  const xToValue = (x, spec) => {
+    const left = 64, right = 656;
+    const t = (x - left) / (right - left);
+    const v = spec.min + t * (spec.max - spec.min);
+    const snapped = Math.round(v / spec.snap) * spec.snap;
+    return clamp(snapped, spec.min, spec.max);
+  };
+
+  const renderNumberLine = ({ markerValue, startValue, endValue, mode }) => {
+    const spec = getLineSpec();
+    const svg = $('nl-svg');
+    const left = 64, right = 656, y = 96;
+
+    const markerX = valueToX(markerValue, spec);
+    const hasJump = (mode === 'jump' && Number.isFinite(startValue) && Number.isFinite(endValue));
+    const startX = hasJump ? valueToX(startValue, spec) : null;
+    const endX = hasJump ? valueToX(endValue, spec) : null;
+
+    const ticks = [];
+    for (let v = spec.min; v <= spec.max; v += spec.step) {
+      const isMajor = (v % spec.major === 0);
+      const isLabel = (v % spec.labelEvery === 0);
+      const x = valueToX(v, spec);
+      if (!spec.showMinor && !isMajor) continue;
+
+      ticks.push(`
+        <line x1="${x}" y1="${y + (isMajor ? 0 : 8)}" x2="${x}" y2="${y + (isMajor ? 26 : 20)}"
+              stroke="${isMajor ? 'rgba(45,42,38,.95)' : 'rgba(45,42,38,.35)'}" stroke-width="${isMajor ? 3 : 2}" />
+        ${isLabel ? `<text x="${x}" y="${y + 52}" text-anchor="middle"
+                 font-family="Nunito, system-ui" font-weight="900" font-size="18"
+                 fill="rgba(45,42,38,.85)">${v}</text>` : ''}
+      `);
+    }
+
+    const jumpPath = hasJump ? `
+      <defs>
+        <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="rgba(74,124,145,.95)"></path>
+        </marker>
+      </defs>
+      <path d="M${startX},${y-34} C${(startX+endX)/2},${y-86} ${(startX+endX)/2},${y-86} ${endX},${y-34}"
+            fill="none" stroke="rgba(74,124,145,.95)" stroke-width="6" stroke-linecap="round" marker-end="url(#arrowHead)"/>
+      <circle cx="${startX}" cy="${y-34}" r="7" fill="rgba(74,124,145,.95)"></circle>
+      <circle cx="${endX}" cy="${y-34}" r="7" fill="rgba(74,124,145,.95)"></circle>
+    ` : '';
+
+    const markerLabel = `
+      <g>
+        <rect x="${markerX - 42}" y="${y - 76}" width="84" height="36" rx="12"
+              fill="white" stroke="rgba(45,42,38,.95)" stroke-width="3"></rect>
+        <text x="${markerX}" y="${y - 51}" text-anchor="middle"
+              font-family="Nunito, system-ui" font-weight="900" font-size="18"
+              fill="rgba(45,42,38,.95)">${markerValue}</text>
+      </g>
+    `;
+
+    svg.innerHTML = `
+      <rect x="0" y="0" width="720" height="180" fill="transparent"></rect>
+
+      ${jumpPath}
+
+      <line x1="${left}" y1="${y+8}" x2="${right}" y2="${y+8}" stroke="rgba(45,42,38,.95)" stroke-width="6" stroke-linecap="round" />
+
+      ${ticks.join('')}
+
+      <circle cx="${markerX}" cy="${y+8}" r="22" fill="rgba(74,124,145,.10)"></circle>
+
+      <g id="marker" style="cursor: grab;">
+        <circle cx="${markerX}" cy="${y+8}" r="16" fill="white" stroke="rgba(74,124,145,.98)" stroke-width="6"></circle>
+        <circle cx="${markerX}" cy="${y+8}" r="6" fill="rgba(74,124,145,.98)"></circle>
+      </g>
+
+      ${mode === 'set' ? markerLabel : ''}
+
+      ${mode === 'find' ? `
+        <g>
+          <circle cx="${markerX}" cy="${y+8}" r="26" fill="rgba(212,165,116,.18)"></circle>
+          <circle cx="${markerX}" cy="${y+8}" r="26" fill="none" stroke="rgba(212,165,116,.9)" stroke-width="4" stroke-dasharray="8 8"></circle>
+        </g>
+      ` : ''}
+    `;
+  };
+
+  // ===== Aufgaben =====
+  const createTask = () => {
+    const spec = getLineSpec();
+
+    // 70/30: Kern = finden/setzen, Wiederholung = Sprung
+    const pool = ['find','find','find','set','set'];
+    if (state.grade >= 2) pool.push('jump');
+    const type = choice(pool);
+
+    const pickValue = () => {
+      if (state.grade === 1) return rand(spec.min, spec.max);
+      if (state.grade === 2) {
+        const hot = [0,10,20,30,40,50,60,70,80,90,100];
+        return Math.random() < 0.55 ? choice(hot) : rand(spec.min, spec.max);
+      }
+      const hot = [];
+      for (let v = spec.min; v <= spec.max; v += Math.max(10, spec.snap)) hot.push(v);
+      return Math.random() < 0.6 ? choice(hot) : (Math.round(rand(spec.min, spec.max) / spec.snap) * spec.snap);
+    };
+
+    if (type === 'find') {
+      const value = pickValue();
+      const opts = new Set([value]);
+      const spread = Math.max(3, spec.snap * 2);
+      while (opts.size < 4) {
+        const w = value + choice([-1,1]) * rand(1, 6) * spread;
+        const ww = clamp(Math.round(w / spec.snap) * spec.snap, spec.min, spec.max);
+        opts.add(ww);
+      }
+      const options = shuffle([...opts]);
+      return { type, spec, value, markerValue: value, prompt: 'Welche Zahl ist markiert?', chip: 'finden', options, correctIndex: options.indexOf(value) };
+    }
+
+    if (type === 'set') {
+      const target = pickValue();
+      const start = clamp(target + choice([-1,1]) * rand(2, 8) * spec.snap, spec.min, spec.max);
+      return { type, spec, target, markerValue: start, prompt: `Ziehe den Punkt auf ${target}.`, chip: 'setzen' };
+    }
+
+    const start = pickValue();
+    const dir = Math.random() < 0.5 ? -1 : 1;
+    const stepBase = state.grade === 2 ? 5 : (state.grade === 3 ? 10 : 20);
+    const jump = rand(1, 6) * stepBase;
+    const endRaw = start + dir * jump;
+    const end = clamp(Math.round(endRaw / spec.snap) * spec.snap, spec.min, spec.max);
+    const actualJump = end - start;
+
+    const opts = new Set([end]);
+    const spread = Math.max(spec.snap, stepBase);
+    while (opts.size < 4) {
+      const w = end + choice([-1,1]) * rand(1, 6) * spread;
+      const ww = clamp(Math.round(w / spec.snap) * spec.snap, spec.min, spec.max);
+      opts.add(ww);
+    }
+    const options = shuffle([...opts]);
+
+    return {
+      type: 'jump', spec,
+      start, end, jump: actualJump,
+      markerValue: start,
+      prompt: actualJump >= 0 ? `Starte bei ${start}. Gehe ${actualJump} nach rechts. Wo landest du?`
+                              : `Starte bei ${start}. Gehe ${Math.abs(actualJump)} nach links. Wo landest du?`,
+      chip: 'sprung',
+      options,
+      correctIndex: options.indexOf(end)
+    };
+  };
+
+  const attachDragHandlers = () => {
+    const svgOld = $('nl-svg');
+    if (!svgOld) return;
+
+    // clean old listeners by cloning
+    const clone = svgOld.cloneNode(true);
+    svgOld.parentNode.replaceChild(clone, svgOld);
+
+    const svg = $('nl-svg');
+
+    const getSvgPoint = (evt) => {
+      const pt = svg.createSVGPoint();
+      const src = (evt.touches && evt.touches[0]) ? evt.touches[0] : evt;
+      pt.x = src.clientX;
+      pt.y = src.clientY;
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return { x: 0, y: 0 };
+      const p = pt.matrixTransform(ctm.inverse());
+      return { x: p.x, y: p.y };
+    };
+
+    const startDrag = (e) => {
+      if (!state.currentTask || state.currentTask.type !== 'set') return;
+      state.dragging = true;
+      playClick();
+      e.preventDefault();
+    };
+
+    const moveDrag = (e) => {
+      if (!state.dragging) return;
+      if (!state.currentTask || state.currentTask.type !== 'set') return;
+      const spec = state.currentTask.spec;
+      const p = getSvgPoint(e);
+      const v = xToValue(p.x, spec);
+      state.currentTask.markerValue = v;
+      renderNumberLine({ markerValue: v, mode: 'set' });
+      e.preventDefault();
+    };
+
+    const endDrag = (e) => {
+      if (!state.dragging) return;
+      state.dragging = false;
+      e.preventDefault();
+    };
+
+    svg.addEventListener('mousedown', startDrag, { passive:false });
+    window.addEventListener('mousemove', moveDrag, { passive:false });
+    window.addEventListener('mouseup', endDrag, { passive:false });
+
+    svg.addEventListener('touchstart', startDrag, { passive:false });
+    window.addEventListener('touchmove', moveDrag, { passive:false });
+    window.addEventListener('touchend', endDrag, { passive:false });
+    window.addEventListener('touchcancel', endDrag, { passive:false });
+  };
+
+  const buildExplanation = () => {
+    const t = state.currentTask || createTask();
+    const spec = t.spec || getLineSpec();
+
+    let extra = '';
+    if (t.type === 'jump') {
+      extra = `
+        <div class="explain-block" style="margin-top: var(--s-2);">
+          <div class="explain-title">↪️ Sprünge</div>
+          <div>Ein Sprung nach rechts ist <strong>+</strong>. Ein Sprung nach links ist <strong>−</strong>.</div>
+          <div class="explain-step">Beispiel: Start <strong>${t.start}</strong> und Sprung <strong>${t.jump}</strong> → Ergebnis <strong>${t.end}</strong>.</div>
+          <div class="explain-result">Merksatz: rechts = plus · links = minus</div>
+        </div>
+      `;
+    } else if (t.type === 'set') {
+      extra = `
+        <div class="explain-block" style="margin-top: var(--s-2);">
+          <div class="explain-title">🎯 Punkt setzen</div>
+          <div class="explain-step">Zieh den Punkt. Er rastet in <strong>${spec.snap}</strong>-Schritten ein.</div>
+          <div class="explain-result">Dann „Prüfen“ drücken.</div>
+        </div>
+      `;
+    } else {
+      extra = `
+        <div class="explain-block" style="margin-top: var(--s-2);">
+          <div class="explain-title">🔎 Zahl finden</div>
+          <div class="explain-step">Zwischen den großen Zahlen sind gleich große Schritte. Zähle bis zum Punkt.</div>
+          <div class="explain-result">Dann die richtige Antwort antippen.</div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="explain-block">
+        <div class="explain-title">🧭 Grundregel</div>
+        <div>• Nach <strong>rechts</strong> werden Zahlen <strong>größer</strong>.<br>• Nach <strong>links</strong> werden Zahlen <strong>kleiner</strong>.</div>
+        <div class="explain-step">Bereich: <strong>${spec.min} bis ${spec.max}</strong> · Schrittweite: <strong>${spec.snap}</strong></div>
+      </div>
+      ${extra}
+    `;
+  };
+
+  const openModal = (id) => $(id).classList.add('open');
+  const closeModal = (id) => $(id).classList.remove('open');
+
+  const setTaskUI = (task) => {
+    state.currentTask = task;
+    state.answered = false;
+
+    $('task').textContent = task.prompt;
+    $('task-chip').textContent = task.chip;
+
+    $('help-btn2').disabled = false;
+    $('confirm-row').style.display = (task.type === 'set') ? 'flex' : 'none';
+    $('answers').innerHTML = '';
+    $('nl-hint').style.display = state.settings.hint ? 'block' : 'none';
+
+    if (task.type === 'find') {
+      renderNumberLine({ markerValue: task.markerValue, mode: 'find' });
+      showFeedback('Tippe auf die richtige Zahl.', '');
+      task.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.onclick = () => answerQuestion(idx);
+        $('answers').appendChild(btn);
+      });
+    } else if (task.type === 'jump') {
+      renderNumberLine({ markerValue: task.markerValue, startValue: task.start, endValue: task.end, mode: 'jump' });
+      showFeedback('Wähle das Ergebnis des Sprungs.', '');
+      task.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.onclick = () => answerQuestion(idx);
+        $('answers').appendChild(btn);
+      });
+    } else {
+      renderNumberLine({ markerValue: task.markerValue, mode: 'set' });
+      showFeedback('Ziehe den Punkt. Dann „Prüfen“.', '');
+    }
+
+    attachDragHandlers();
+    playClick();
+  };
+
+  const answerQuestion = (selectedIndex) => {
+    if (state.answered) return;
+    state.answered = true;
+
+    const task = state.currentTask;
+    state.total++;
+
+    let isCorrect = false;
+    let correctText = '';
+
+    if (task.type === 'find' || task.type === 'jump') {
+      const buttons = $('answers').querySelectorAll('.answer-btn');
+      const correctIndex = task.correctIndex;
+
+      buttons[correctIndex]?.classList.add('correct');
+      isCorrect = (selectedIndex === correctIndex);
+
+      if (!isCorrect && selectedIndex >= 0) buttons[selectedIndex]?.classList.add('incorrect');
+      correctText = String(task.options[correctIndex]);
+    } else {
+      isCorrect = (task.markerValue === task.target);
+      correctText = String(task.target);
+    }
+
+    if (isCorrect) {
+      state.score++;
+      state.streak++;
+      state.maxStreak = Math.max(state.maxStreak, state.streak);
+      showFeedback('Richtig! Sehr gut!', 'success');
+      playCorrect();
+      addCoins(1);
+    } else {
+      state.streak = 0;
+      showFeedback(`Fast! Richtig ist ${correctText}.`, 'error');
+      playIncorrect();
+    }
+
+    state.history.push({ correct: isCorrect, problem: task.prompt });
+    updateStats();
+    updateHistoryDots();
+    saveState();
+  };
+
+  const showStatsModal = () => {
+    const acc = state.total > 0 ? Math.round((state.score / state.total) * 100) : 0;
+    let html = `
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap: var(--s-2); margin-bottom: var(--s-3);">
+        <div style="background:var(--bg-muted); border:2px solid var(--ink-primary); border-radius:var(--radius-md); padding:var(--s-2); text-align:center;">
+          <div style="font-size:var(--text-2xl); font-weight:900; color:var(--accent); font-variant-numeric:tabular-nums;">${state.total}</div>
+          <div style="font-size:var(--text-xs); font-weight:900; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-secondary); margin-top:4px;">Aufgaben</div>
+        </div>
+        <div style="background:var(--bg-muted); border:2px solid var(--ink-primary); border-radius:var(--radius-md); padding:var(--s-2); text-align:center;">
+          <div style="font-size:var(--text-2xl); font-weight:900; color:var(--accent); font-variant-numeric:tabular-nums;">${state.score}</div>
+          <div style="font-size:var(--text-xs); font-weight:900; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-secondary); margin-top:4px;">Richtig</div>
+        </div>
+        <div style="background:var(--bg-muted); border:2px solid var(--ink-primary); border-radius:var(--radius-md); padding:var(--s-2); text-align:center;">
+          <div style="font-size:var(--text-2xl); font-weight:900; color:var(--accent); font-variant-numeric:tabular-nums;">${acc}%</div>
+          <div style="font-size:var(--text-xs); font-weight:900; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-secondary); margin-top:4px;">Genauigkeit</div>
+        </div>
+        <div style="background:var(--bg-muted); border:2px solid var(--ink-primary); border-radius:var(--radius-md); padding:var(--s-2); text-align:center;">
+          <div style="font-size:var(--text-2xl); font-weight:900; color:var(--accent); font-variant-numeric:tabular-nums;">${state.maxStreak}</div>
+          <div style="font-size:var(--text-xs); font-weight:900; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-secondary); margin-top:4px;">Beste Serie</div>
+        </div>
+      </div>
+    `;
+    $('stats-content').innerHTML = html;
+    openModal('modal-stats');
+  };
+
+  // ===== Events =====
+  $('grades').addEventListener('click', (e) => {
+    const btn = e.target.closest('.grade-btn');
+    if (!btn) return;
+    state.grade = +btn.dataset.g;
+    setStr(LS.grade, state.grade);
+    document.querySelectorAll('.grade-btn').forEach(b => b.classList.toggle('selected', b === btn));
+    saveState();
+    playClick();
+    if (state.currentTask) setTaskUI(createTask());
+  });
+
+  $('start-btn').addEventListener('click', () => setTaskUI(createTask()));
+  $('confirm-btn').addEventListener('click', () => {
+    if (!state.currentTask || state.currentTask.type !== 'set') return;
+    answerQuestion(-1);
+  });
+
+  const openHelp = () => {
+    $('help-content').innerHTML = buildExplanation();
+    openModal('modal-help');
+  };
+  $('help-btn2').addEventListener('click', () => { if (state.currentTask) openHelp(); });
+  $('help-btn').addEventListener('click', () => { if (state.currentTask) openHelp(); });
+
+  $('stats-btn').addEventListener('click', showStatsModal);
+  $('stats-pill').addEventListener('click', showStatsModal);
+
+  $('settings-btn').addEventListener('click', () => openModal('modal-settings'));
+
+  $('snd').addEventListener('click', () => {
+    state.settings.sound = !state.settings.sound;
+    $('snd').textContent = state.settings.sound ? '🔊' : '🔇';
+    $('toggle-sound').classList.toggle('on', state.settings.sound);
+    saveState();
+  });
+
+  $('toggle-sound').addEventListener('click', () => {
+    state.settings.sound = !state.settings.sound;
+    $('toggle-sound').classList.toggle('on', state.settings.sound);
+    $('snd').textContent = state.settings.sound ? '🔊' : '🔇';
+    saveState();
+  });
+  $('toggle-keyboard').addEventListener('click', () => {
+    state.settings.keyboard = !state.settings.keyboard;
+    $('toggle-keyboard').classList.toggle('on', state.settings.keyboard);
+    saveState();
+  });
+  $('toggle-hint').addEventListener('click', () => {
+    state.settings.hint = !state.settings.hint;
+    $('toggle-hint').classList.toggle('on', state.settings.hint);
+    $('nl-hint').style.display = state.settings.hint ? 'block' : 'none';
+    saveState();
+  });
+  $('toggle-neg').addEventListener('click', () => {
+    state.settings.negatives = !state.settings.negatives;
+    $('toggle-neg').classList.toggle('on', state.settings.negatives);
+    saveState();
+    if (state.currentTask) setTaskUI(createTask());
+  });
+
+  ['help','settings','stats'].forEach(name => {
+    $(`ok-${name}`).addEventListener('click', () => closeModal(`modal-${name}`));
+    $(`modal-${name}`).addEventListener('click', (e) => { if (e.target === $(`modal-${name}`)) closeModal(`modal-${name}`); });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!state.settings.keyboard) return;
+    if (e.key === 'Escape') { ['help','settings','stats'].forEach(n => closeModal(`modal-${n}`)); return; }
+    if (document.querySelector('.overlay.open')) return;
+
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (state.currentTask && state.currentTask.type === 'set') $('confirm-btn').click();
+      else $('start-btn').click();
+      return;
+    }
+    if ('1234'.includes(e.key) && state.currentTask && (state.currentTask.type === 'find' || state.currentTask.type === 'jump')) {
+      const btn = $('answers').querySelectorAll('.answer-btn')[+e.key - 1];
+      if (btn) btn.click();
+    }
+  });
+
+  // ===== INIT =====
+  loadState();
+  updateHeaderCoins();
+  updateStats();
+  updateHistoryDots();
+
+  // initial preview line (damit sofort was sichtbar ist)
+  const spec = getLineSpec();
+  renderNumberLine({ markerValue: spec.min, mode: 'set' });
+  attachDragHandlers();
+
+  showFeedback('Bereit. Tippe auf „Neue Aufgabe“.', '');
+})();
+</script>
+</body>
+</html>
